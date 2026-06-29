@@ -1,0 +1,50 @@
+<header>
+  <%= link_to rooms_path do %>
+  <%= image_tag "https://rails-02-sample.herokuapp.com/assets/common/logo.png", class: "titleimg" %>
+  <% end %>
+  
+  <% if user_signed_in? %>
+  <div class="user-menu">
+    <button type="button" class="user-menu-button" id="userMenuButton">
+      <% if current_user.avatar.attached? %>
+      <%= image_tag current_user.avatar, class: "user-avatar" %>
+      <% end %>
+      <span class="user-name"><%= current_user.username %></span>
+    </button>
+    
+    <div class="user-menu-dropdown" id="userMenuDropdown">
+      <%= link_to "施設の新規登録", new_room_path %>
+      <%= link_to "予約済み一覧", reservations_path %>
+      <%= link_to "登録済み一覧", own_rooms_path %>
+      <%= link_to "アカウント設定", "/users/account" %>
+      <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+    </div>
+  </div>
+  <% else %>
+  <%= link_to "ログイン", new_user_session_path, class: "login" %>
+  <%= link_to "新規登録", new_user_registration_path, class: "btn btn-danger" %>
+  <% end %>
+  
+  <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+  
+</header>
+
+<script>
+  function initUserMenu() {
+    var button = document.getElementById("userMenuButton");
+    var dropdown = document.getElementById("userMenuDropdown");
+    if (!button || !dropdown) return;
+
+    button.addEventListener("click", function (e) {
+      e.stopPropagation();
+      dropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function () {
+      dropdown.classList.remove("show");
+    });
+  }
+
+  document.addEventListener("turbo:load", initUserMenu);
+  document.addEventListener("DOMContentLoaded", initUserMenu);
+</script>

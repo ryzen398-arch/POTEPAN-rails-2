@@ -1,0 +1,37 @@
+<%= render "shared/header" %>
+
+<h2>プロフィール編集</h2>
+
+<%= form_with model: @user, url: "/users/profile", method: :patch do |f| %>
+<% if @user.errors.any? %>
+<ul>
+  <% @user.errors.full_messages.each do |message| %>
+  <li><%= message %></li>
+  <% end %>
+</ul>
+<% end %>
+
+<p>
+  <%= f.label :avatar, "アイコン画像" %><br>
+  <% if @user.avatar.attached? %>
+  <%= image_tag @user.avatar, width: 100 %><br>
+  <% end %>
+  <%= f.file_field :avatar %>
+</p>
+
+<p>
+  <%= f.label :username, "名前" %><br>
+  <%= f.text_field :username %>
+</p>
+
+<p>
+  <%= f.label :profile, "自己紹介" %><br>
+  <%= f.text_area :profile %>
+</p>
+
+<%= f.submit "保存" %>
+<% end %>
+
+<%= link_to "キャンセル", "/users/profile" %>
+
+<%= render "shared/footer" %>

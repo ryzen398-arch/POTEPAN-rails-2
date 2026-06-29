@@ -1,0 +1,17 @@
+<%= form_with model: @room, local: true do |f| %>
+  <% if @room.errors.any? %>
+    <ul>
+      <% @room.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <p><%= f.label :name, "施設名" %><br><%= f.text_field :name, placeholder: "ルーム名を入力" %></p>
+  <p><%= f.label :details, "施設詳細" %><br><%= f.text_area :details, placeholder: "施設詳細を入力" %></p>
+  <p><%= f.label :price, "料金（円/日）" %><br><%= f.number_field :price, placeholder: "一日当たりの料金を入力" %></p>
+  <p><%= f.label :address, "住所" %><br><%= f.text_field :address, placeholder: "住所を入力" %></p>
+  <p><%= f.label :image, "施設画像" %><br><%= f.file_field :image %></p>
+
+  <%= f.submit %>
+<% end %>

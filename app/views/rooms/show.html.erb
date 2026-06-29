@@ -1,0 +1,40 @@
+<%= render "shared/header" %>
+
+<h2><%= @room.name %></h2>
+
+<% if @room.image.attached? %>
+  <%= image_tag @room.image, width: 400 %>
+<% else %>
+  <%= image_tag "no_image.png", width: 400 %>
+<% end %>
+
+<p>紹介文: <%= @room.details %></p>
+<p>料金: ¥<%= @room.price %>/日</p>
+<p>住所: <%= @room.address %></p>
+
+<% if user_signed_in? && @room.user != current_user %>
+  <h3>予約する</h3>
+  <%= form_with url: confirm_reservations_path, method: :post, local: true do |f| %>
+    <%= hidden_field_tag :room_id, @room.id %>
+    <p>
+      <%= label_tag "reservation[check_in]", "チェックイン日" %>
+      <%= date_field_tag "reservation[check_in]" %>
+    </p>
+    <p>
+      <%= label_tag "reservation[check_out]", "チェックアウト日" %>
+      <%= date_field_tag "reservation[check_out]" %>
+    </p>
+    <p>
+      <%= label_tag "reservation[guest_count]", "人数" %>
+      <%= number_field_tag "reservation[guest_count]", 1, min: 1 %>
+    </p>
+    <%= f.submit "予約内容を確認する" %>
+  <% end %>
+<% elsif user_signed_in? && @room.user == current_user %>
+  <p>自分の施設です</p>
+  <%= link_to "編集", edit_room_path(@room) %>
+<% end %>
+
+<%= link_to "前のページに戻る", "javascript:history.back()" %>
+
+<%= render "shared/footer" %>
