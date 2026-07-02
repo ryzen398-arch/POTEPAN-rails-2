@@ -1,0 +1,22 @@
+<%= render "shared/header" %>
+
+<h2>予約内容の確認</h2>
+
+<p>施設: <%= @room.name %></p>
+<p>チェックイン日: <%= @reservation.check_in %></p>
+<p>チェックアウト日: <%= @reservation.check_out %></p>
+<p>宿泊日数: <%= @reservation.nights %>泊</p>
+<p>人数: <%= @reservation.guest_count %>名</p>
+<p>お支払い金額: ¥<%= @reservation.calculate_total_price %></p>
+
+<%= form_with url: reservations_path, method: :post, local: true do |f| %>
+  <%= hidden_field_tag :room_id, @room.id %>
+  <%= hidden_field_tag "reservation[check_in]", @reservation.check_in %>
+  <%= hidden_field_tag "reservation[check_out]", @reservation.check_out %>
+  <%= hidden_field_tag "reservation[guest_count]", @reservation.guest_count %>
+  <%= f.submit "予約を確定する" %>
+<% end %>
+
+<%= link_to "戻る", @room %>
+
+<%= render "shared/footer" %>

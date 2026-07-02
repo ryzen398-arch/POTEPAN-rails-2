@@ -1,0 +1,29 @@
+<%= render "shared/header" %>
+
+<h2>登録した施設</h2>
+
+<%= link_to "新しい施設を登録", new_room_path %>
+
+<% if @rooms.exists? %>
+  <ul>
+    <% @rooms.each do |room| %>
+      <li>
+        <% if room.image.attached? %>
+          <%= image_tag room.image, width: 200 %>
+        <% else %>
+          <%= image_tag "no_image.png", width: 200 %>
+        <% end %>
+        <h3><%= link_to room.name, room %></h3>
+        <p><%= room.details %></p>
+        <p>料金: ¥<%= room.price %>/日</p>
+        <p>作成日: <%= room.created_at.strftime("%Y年%m月%d日") %></p>
+        <%= link_to "編集", edit_room_path(room) %>
+        <%= link_to "削除", room_path(room), data: { turbo_method: :delete, turbo_confirm: "削除しますか？" } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>まだ施設を登録していません。</p>
+<% end %>
+
+<%= render "shared/footer" %>

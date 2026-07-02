@@ -1,0 +1,13 @@
+<%= render "shared/header" %>
+
+<%= render "shared/setting" %>
+
+<h2>アカウント</h2>
+<p>メールアドレス</p>
+<p><%= current_user.email %></p>
+<p>パスワード</p>
+<p>**********</p>
+
+<%= link_to "編集", "/users/edit" %>
+
+<%= render "shared/footer" %>

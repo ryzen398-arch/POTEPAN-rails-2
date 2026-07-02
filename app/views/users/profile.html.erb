@@ -1,0 +1,14 @@
+<%= render "shared/header" %>
+
+<%= render "shared/setting" %>
+
+<h2>プロフィール</h2>
+<p>アイコン画像</p>
+<p>名前</p>
+<p><%= current_user.username %></p>
+<p>自己紹介</p>
+<p><%= current_user.profile %></p>
+
+<%= link_to "編集", "/users/profile/edit" %>
+
+<%= render "shared/footer" %>
